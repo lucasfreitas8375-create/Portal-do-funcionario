@@ -1,0 +1,154 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 10% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 10% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 10% 20%;
+
+    --primary: 24 90% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 95%;
+    --secondary-foreground: 220 10% 20%;
+
+    --muted: 220 15% 95%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 24 90% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 24 90% 50%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 220 10% 10%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 10% 15%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 10% 15%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 24 90% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 20%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 220 10% 20%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 24 90% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 220 10% 20%;
+    --input: 220 10% 20%;
+    --ring: 24 90% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.backdrop-blur-dialog {
+  backdrop-filter: blur(8px);
+}
+
+.gradient-background {
+  background: linear-gradient(90deg, #000000 50%, #ec4d0e 100%);
+}
+
+.login-container {
+  @apply bg-white/90 backdrop-blur-sm;
+}
+
+.glassmorphism {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-lg;
+}
+
+.bg-primary-600 {
+  background-color: #000000 !important;
+}
+.text-primary-700 {
+ color: #000000 !important;
+}
+/* Adicione isso no seu arquivo de CSS global */
+@media (max-width: 768px) {
+  [role="tab"] {
+    min-height: 48px; /* Tamanho mínimo para touch */
+    padding: 12px 8px !important;
+  }
+}
+/* Ajuste fino para mobile */
+@media (max-width: 640px) {
+  .tabs-trigger {
+    font-size: 0.875rem;
+    padding: 8px 4px;
+    min-width: 110px;
+  }
+  
+  .tabs-trigger svg {
+    margin-right: 2px;
+    height: 14px;
+    width: 14px;
+  }
+}
+@media (max-width: 768px) {
+  .header-button {
+    min-width: auto;
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .header-logo {
+    max-height: 2.5rem;
+  }
+  
+  .header-title {
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+}
+
+/* Novos estilos para o cabeçalho mobile */
+.mobile-header {
+  @apply grid grid-cols-12 items-center gap-1 w-full;
+}
+
+.mobile-header-logo {
+  @apply col-span-3;
+}
+
+.mobile-header-title {
+  @apply col-span-6 text-center;
+}
+
+.mobile-header-actions {
+  @apply col-span-3 flex justify-end;
+}
